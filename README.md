@@ -122,9 +122,27 @@ educational illustrations.
 The application does not require user accounts or collect
 personal information through its application code.
 
+## Progressive Web App (PWA)
+
+Putta Poshana supports installation on compatible
+smartphones and desktop browsers.
+
+PWA functionality includes:
+
+- Web App Manifest
+- Service Worker and Cache API
+- Offline access to all five core modules
+- Standalone application display
+- Local application icons
+- Version-based cache updates
+
+An initial internet connection is required to cache
+the application resources successfully.
+
+External reference websites require internet access.
+
 ## Future Enhancement
 
-- Offline functionality using Service Worker and Cache API
 - Community evaluation and feedback-based improvements
 
 ## Disclaimer

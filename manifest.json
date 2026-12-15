@@ -1,0 +1,39 @@
+{
+    "id": "./",
+    "name": "Putta Poshana - ಪುಟ್ಟ ಪೋಷಣಾ",
+    "short_name": "Putta Poshana",
+    "description": "Bilingual nutrition education for children, parents and Anganwadi workers.",
+    "lang": "kn",
+    "dir": "ltr",
+    "start_url": "./index.html",
+    "scope": "./",
+    "display": "standalone",
+    "background_color": "#FFF9ED",
+    "theme_color": "#367C45",
+    "categories": [
+        "education",
+        "health",
+        "kids"
+    ],
+    "prefer_related_applications": false,
+    "icons": [
+        {
+            "src": "assets/icons/icon-192.png",
+            "sizes": "192x192",
+            "type": "image/png",
+            "purpose": "any"
+        },
+        {
+            "src": "assets/icons/icon-512.png",
+            "sizes": "512x512",
+            "type": "image/png",
+            "purpose": "any"
+        },
+        {
+            "src": "assets/icons/icon-maskable.png",
+            "sizes": "512x512",
+            "type": "image/png",
+            "purpose": "maskable"
+        }
+    ]
+}
