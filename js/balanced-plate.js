@@ -1,4 +1,3 @@
-
 const plateGroupOrder = [
     "cereals",
     "pulses",

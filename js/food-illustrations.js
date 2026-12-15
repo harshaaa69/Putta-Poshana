@@ -1,4 +1,3 @@
-
 function renderFoodIllustration(foodId) {
     const validId = /^[a-z]+$/.test(foodId);
 

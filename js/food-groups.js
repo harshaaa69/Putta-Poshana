@@ -1,4 +1,3 @@
-
 function renderFoodIllustration(foodId) {
     if (!/^[a-z]+$/.test(foodId)) {
         return "";

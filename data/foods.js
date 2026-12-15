@@ -1,4 +1,3 @@
-
 const foodGroups = [
     {
         id: "fruits",

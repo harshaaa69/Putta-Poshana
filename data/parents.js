@@ -1,4 +1,3 @@
-
 const parentsContent = {
     kn: {
         title: "ಪೋಷಕರು ಮತ್ತು ಅಂಗನವಾಡಿ ಕಾರ್ಯಕರ್ತೆಯರು",

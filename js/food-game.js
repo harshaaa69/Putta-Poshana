@@ -1,4 +1,3 @@
-
 const gameFoods = [
     ...["apple", "banana", "carrot", "milk", "orange"]
         .map(id => {

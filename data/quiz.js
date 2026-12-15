@@ -1,4 +1,3 @@
-
 const quizQuestions = [
     {
         id: 1,

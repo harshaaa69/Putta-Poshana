@@ -1,4 +1,3 @@
-
 function parentsSetText(id, value) {
     const element = document.getElementById(id);
 

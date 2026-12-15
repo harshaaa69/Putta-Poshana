@@ -1,4 +1,3 @@
-
 const quizBoard =
     document.getElementById("quiz-board");
 
