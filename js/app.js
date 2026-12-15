@@ -49,7 +49,25 @@ const translations = {
         starsEarned: "ನಕ್ಷತ್ರಗಳು",
         playAgain: "ಮತ್ತೆ ಆಟವಾಡಿ",
 
-        gameProgress: "ಆಟದ ಪ್ರಗತಿ"
+        gameProgress: "ಆಟದ ಪ್ರಗತಿ",
+
+        plateInstructions: "ಪ್ರತಿ ಆಹಾರ ಗುಂಪಿನಿಂದ ಒಂದೊಂದು ಆಹಾರವನ್ನು ಆರಿಸಿ.",
+
+        fillPlate: "ತಟ್ಟೆಯನ್ನು ತುಂಬಿಸಿ",
+
+        chooseOneFood: "ಒಂದು ಆಹಾರವನ್ನು ಆರಿಸಿ",
+
+        plateProgress: "ತಟ್ಟೆಯ ಪ್ರಗತಿ",
+
+        emptySlot: "ಖಾಲಿ",
+
+        plateEmptyMessage: "ಆಹಾರವನ್ನು ಆರಿಸಿ ತಟ್ಟೆಗೆ ಸೇರಿಸಿ.",
+
+        foodAdded: "ಚೆನ್ನಾಗಿದೆ! ಉಳಿದ ಆಹಾರ ಗುಂಪುಗಳನ್ನೂ ಆರಿಸಿ.",
+
+        plateComplete: "ತುಂಬಾ ಚೆನ್ನಾಗಿದೆ! ನಿಮ್ಮ ತಟ್ಟೆ ಪೂರ್ಣವಾಗಿದೆ!",
+
+        resetPlate: "ಮತ್ತೆ ಪ್ರಾರಂಭಿಸಿ"
     },
 
     en: {
@@ -101,13 +119,32 @@ const translations = {
         starsEarned: "Stars Earned",
         playAgain: "Play Again",
 
-        gameProgress: "Game progress"
+        gameProgress: "Game progress",
+
+        plateInstructions: "Choose one food from each food group.",
+
+        fillPlate: "Fill Your Plate",
+
+        chooseOneFood: "Choose one food",
+
+        plateProgress: "Plate progress",
+
+        emptySlot: "Empty",
+
+        plateEmptyMessage: "Choose a food to add it to your plate.",
+
+        foodAdded: "Great! Choose foods from the remaining groups.",
+
+        plateComplete: "Very Good! Your plate is complete!",
+
+        resetPlate: "Start Again"
     }
 };
 
 const availableModules = new Set([
     "food",
-    "game"
+    "game",
+    "plate"
 ]);
 
 function getSavedLanguage() {
@@ -139,6 +176,14 @@ function updatePageTitle(language) {
         document.title = language === "kn"
             ? "ಆರೋಗ್ಯಕರ ಆಹಾರದ ಆಟ | ಪುಟ್ಟ ಪೋಷಣಾ"
             : "Healthy vs Junk Food | Putta Poshana";
+
+        return;
+    }
+
+    if (page === "plate") {
+        document.title = language === "kn"
+            ? "ನನ್ನ ಸಮತೋಲಿತ ಊಟ | ಪುಟ್ಟ ಪೋಷಣಾ"
+            : "My Balanced Plate | Putta Poshana";
 
         return;
     }

@@ -1,0 +1,240 @@
+
+<!DOCTYPE html>
+<html lang="kn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#367C45">
+
+    <title>My Balanced Plate | Putta Poshana</title>
+
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/balanced-plate.css">
+
+    <script src="../data/foods.js" defer></script>
+    <script src="../js/food-illustrations.js" defer></script>
+    <script src="../js/app.js" defer></script>
+    <script src="../js/balanced-plate.js" defer></script>
+</head>
+
+<body data-page="plate">
+
+    <header class="header">
+        <div class="header-inner">
+
+            <a href="../index.html"
+               class="brand"
+               data-i18n-label="home">
+
+                <span class="brand-icon">
+                    <svg viewBox="0 0 48 48"
+                         aria-hidden="true">
+                        <path d="M8 23L24 9L40 23"
+                              stroke="currentColor"
+                              stroke-width="4"
+                              stroke-linecap="round"
+                              stroke-linejoin="round"
+                              fill="none"/>
+                        <path d="M13 21V39H35V21"
+                              fill="currentColor"/>
+                        <path d="M21 39V28H27V39"
+                              fill="#367C45"/>
+                    </svg>
+                </span>
+
+                <span class="brand-text">
+                    <strong data-i18n="brand">
+                        ಪುಟ್ಟ ಪೋಷಣಾ
+                    </strong>
+                    <small data-i18n="home">
+                        ಮುಖಪುಟ
+                    </small>
+                </span>
+
+            </a>
+
+            <div class="language-switch"
+                 aria-label="Language">
+
+                <button type="button"
+                        data-lang="kn"
+                        class="language-button active"
+                        aria-pressed="true"
+                        lang="kn">
+                    ಕನ್ನಡ
+                </button>
+
+                <button type="button"
+                        data-lang="en"
+                        class="language-button"
+                        aria-pressed="false"
+                        lang="en">
+                    EN
+                </button>
+
+            </div>
+
+        </div>
+    </header>
+
+    <main class="container plate-page">
+
+        <section class="plate-heading">
+
+            <h1 data-i18n="plateTitle">
+                ನನ್ನ ಸಮತೋಲಿತ ಊಟ
+            </h1>
+
+            <p data-i18n="plateInstructions">
+                ಪ್ರತಿ ಆಹಾರ ಗುಂಪಿನಿಂದ ಒಂದೊಂದು
+                ಆಹಾರವನ್ನು ಆರಿಸಿ.
+            </p>
+
+        </section>
+
+        <section class="plate-workspace">
+
+            <div class="plate-panel">
+
+                <div class="plate-progress">
+
+                    <div class="plate-progress-header">
+
+                        <strong data-i18n="fillPlate">
+                            ತಟ್ಟೆಯನ್ನು ತುಂಬಿಸಿ
+                        </strong>
+
+                        <span id="plate-count">0 / 5</span>
+
+                    </div>
+
+                    <div id="plate-progress-track"
+                         class="plate-progress-track"
+                         role="progressbar"
+                         aria-valuemin="0"
+                         aria-valuemax="5"
+                         aria-valuenow="0"
+                         aria-label="Plate progress">
+
+                        <div id="plate-progress-fill"
+                             class="plate-progress-fill">
+                        </div>
+
+                    </div>
+
+                </div>
+
+                <div class="thali-area">
+
+                    <div id="thali"
+                         class="thali"
+                         role="group"
+                         aria-label="Balanced plate">
+                    </div>
+
+                </div>
+
+                <div id="plate-feedback"
+                     class="plate-feedback"
+                     role="status"
+                     aria-live="polite"
+                     aria-atomic="true">
+
+                    <span id="plate-feedback-icon"
+                          class="plate-feedback-icon"
+                          aria-hidden="true">
+                    </span>
+
+                    <span id="plate-feedback-text"></span>
+
+                </div>
+
+            </div>
+
+            <div class="food-selection-panel">
+
+                <h2 data-i18n="chooseFoodGroup">
+                    ಆಹಾರ ಗುಂಪನ್ನು ಆರಿಸಿ
+                </h2>
+
+                <div id="plate-category-list"
+                     class="plate-category-list"
+                     role="group"
+                     aria-label="Food groups">
+                </div>
+
+                <div class="plate-food-heading">
+
+                    <h3 id="plate-group-heading"></h3>
+
+                    <span data-i18n="chooseOneFood">
+                        ಒಂದು ಆಹಾರವನ್ನು ಆರಿಸಿ
+                    </span>
+
+                </div>
+
+                <div id="plate-food-options"
+                     class="plate-food-options">
+                </div>
+
+            </div>
+
+        </section>
+
+        <div class="plate-actions">
+
+            <button id="reset-plate"
+                    type="button"
+                    class="plate-reset-button">
+
+                <svg viewBox="0 0 24 24"
+                     aria-hidden="true">
+                    <path d="M3 11A9 9 0 1 1 6 19
+                             M3 5V11H9"
+                          fill="none"
+                          stroke="currentColor"
+                          stroke-width="2.5"
+                          stroke-linecap="round"
+                          stroke-linejoin="round"/>
+                </svg>
+
+                <span data-i18n="resetPlate">
+                    ಮತ್ತೆ ಪ್ರಾರಂಭಿಸಿ
+                </span>
+
+            </button>
+
+            <a href="../index.html"
+               class="plate-home-button">
+
+                <svg viewBox="0 0 24 24"
+                     aria-hidden="true">
+                    <path d="M19 12H5
+                             M5 12L12 5
+                             M5 12L12 19"
+                          fill="none"
+                          stroke="currentColor"
+                          stroke-width="2.5"
+                          stroke-linecap="round"
+                          stroke-linejoin="round"/>
+                </svg>
+
+                <span data-i18n="backHome">
+                    ಮುಖಪುಟಕ್ಕೆ ಹಿಂತಿರುಗಿ
+                </span>
+
+            </a>
+
+        </div>
+
+    </main>
+
+    <footer class="footer">
+        <span data-i18n="footer">
+            ಪುಟ್ಟ ಪೋಷಣಾ • ಮಕ್ಕಳ ಆರೋಗ್ಯಕ್ಕಾಗಿ
+        </span>
+    </footer>
+
+</body>
+</html>
