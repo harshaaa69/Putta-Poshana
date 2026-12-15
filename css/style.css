@@ -509,3 +509,167 @@ a:focus-visible {
         animation: none !important;
     }
 }
+/* Global responsive layout refinement */
+
+:root {
+    --page-max-width: 1800px;
+    --page-gutter: clamp(16px, 3.2vw, 64px);
+}
+
+.header {
+    padding: 22px var(--page-gutter);
+}
+
+.header-inner {
+    width: 100%;
+    max-width: var(--page-max-width);
+    margin-inline: auto;
+}
+
+.container {
+    width: 100%;
+    max-width: calc(
+        var(--page-max-width) + var(--page-gutter) * 2
+    );
+    margin-inline: auto;
+    padding-inline: var(--page-gutter);
+}
+
+.header-inner,
+.brand-text,
+.hero-content,
+.activity-card,
+.parents-content {
+    min-width: 0;
+}
+
+.hero {
+    min-height: clamp(220px, 19vw, 340px);
+    padding: clamp(24px, 4vw, 64px);
+}
+
+.hero-content {
+    max-width: 900px;
+}
+
+.hero h1 {
+    font-size: clamp(27px, 3.8vw, 58px);
+}
+
+.hero-art {
+    width: clamp(140px, 19vw, 290px);
+}
+
+.activity-grid {
+    gap: clamp(14px, 1.8vw, 28px);
+}
+
+.activity-card {
+    min-height: clamp(260px, 21vw, 360px);
+    padding: 24px 18px 58px;
+}
+
+.card-art {
+    max-width: 240px;
+    height: clamp(120px, 11vw, 190px);
+}
+
+.activity-card h3 {
+    font-size: clamp(17px, 1.6vw, 24px);
+    overflow-wrap: anywhere;
+}
+
+.activity-card p {
+    font-size: clamp(13px, 1.1vw, 17px);
+}
+
+.parents-card {
+    padding: clamp(18px, 2vw, 30px);
+}
+
+@media (max-width: 900px) {
+    .activity-grid {
+        grid-template-columns:
+            repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 600px) {
+    :root {
+        --page-gutter: 16px;
+    }
+
+    .header {
+        padding: 16px var(--page-gutter);
+    }
+
+    .hero {
+        min-height: 185px;
+        padding: 24px 18px;
+        gap: 8px;
+    }
+
+    .hero h1 {
+        font-size: clamp(20px, 5.5vw, 27px);
+    }
+
+    .hero-art {
+        width: clamp(70px, 27vw, 112px);
+    }
+
+    .activity-grid {
+        gap: 12px;
+    }
+
+    .activity-card {
+        min-height: 225px;
+        padding: 16px 10px 45px;
+    }
+
+    .card-art {
+        height: 100px;
+    }
+
+    .activity-card h3 {
+        font-size: 15px;
+    }
+
+    .activity-card p {
+        font-size: 12px;
+    }
+
+    .parents-card {
+        padding: 15px;
+    }
+}
+
+@media (max-width: 360px) {
+    :root {
+        --page-gutter: 12px;
+    }
+
+    .brand {
+        gap: 6px;
+    }
+
+    .brand-text strong {
+        font-size: 15px;
+    }
+
+    .brand-icon {
+        width: 36px;
+        height: 36px;
+    }
+
+    .hero {
+        padding: 18px 14px;
+    }
+
+    .activity-card {
+        padding-inline: 7px;
+    }
+
+    .activity-card h3 {
+        font-size: 14px;
+    }
+}

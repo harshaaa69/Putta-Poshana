@@ -590,3 +590,31 @@
         transition: none !important;
     }
 }
+.plate-page {
+    max-width: calc(
+        var(--page-max-width) + var(--page-gutter) * 2
+    );
+}
+
+@media (min-width: 1200px) {
+    .plate-workspace {
+        grid-template-columns:
+            minmax(0, 1fr) minmax(0, 1fr);
+
+        gap: clamp(24px, 3vw, 48px);
+    }
+
+    .thali {
+        max-width: 500px;
+    }
+
+    .plate-category-button {
+        font-size: 14px;
+        min-height: 110px;
+    }
+
+    .plate-option-art {
+        max-width: 180px;
+        height: 140px;
+    }
+}

@@ -510,3 +510,25 @@
         transition: none !important;
     }
 }
+.game-page {
+    max-width: calc(
+        var(--page-max-width) + var(--page-gutter) * 2
+    );
+}
+
+.game-board,
+.game-result {
+    width: 100%;
+    max-width: 1100px;
+}
+
+@media (min-width: 1200px) {
+    .basket {
+        min-height: 220px;
+    }
+
+    .basket-art {
+        max-width: 240px;
+        height: 170px;
+    }
+}
