@@ -26,7 +26,15 @@ const translations = {
 
         footer: "ಪುಟ್ಟ ಪೋಷಣಾ • ಮಕ್ಕಳ ಆರೋಗ್ಯಕ್ಕಾಗಿ",
 
-        comingSoon: "ಈ ವಿಭಾಗದ ಅಭಿವೃದ್ಧಿ ಇನ್ನೂ ಪೂರ್ಣಗೊಂಡಿಲ್ಲ."
+        comingSoon: "ಈ ವಿಭಾಗದ ಅಭಿವೃದ್ಧಿ ಇನ್ನೂ ಪೂರ್ಣಗೊಂಡಿಲ್ಲ.",
+
+        home: "ಮುಖಪುಟ",
+
+        backHome: "ಮುಖಪುಟಕ್ಕೆ ಹಿಂತಿರುಗಿ",
+
+        foodPageDescription: "ಆಹಾರದ ಬಗ್ಗೆ ತಿಳಿಯೋಣ!",
+
+        chooseFoodGroup: "ಆಹಾರ ಗುಂಪನ್ನು ಆರಿಸಿ"
     },
 
     en: {
@@ -55,15 +63,27 @@ const translations = {
 
         footer: "Putta Poshana • For healthier children",
 
-        comingSoon: "This module is still under development."
+        comingSoon: "This module is still under development.",
+
+        home: "Home",
+
+        backHome: "Back to Home",
+
+        foodPageDescription: "Let's learn about our food!",
+
+        chooseFoodGroup: "Choose a Food Group"
     }
 };
 
-const availableModules = new Set();
+const availableModules = new Set([
+    "food"
+]);
 
 function getSavedLanguage() {
     try {
-        const saved = localStorage.getItem("putta-poshana-language");
+        const saved = localStorage.getItem(
+            "putta-poshana-language"
+        );
 
         return saved === "en" ? "en" : "kn";
     } catch {
@@ -72,6 +92,22 @@ function getSavedLanguage() {
 }
 
 let currentLanguage = getSavedLanguage();
+
+function updatePageTitle(language) {
+    const page = document.body.dataset.page;
+
+    if (page === "food") {
+        document.title = language === "kn"
+            ? "ಆಹಾರ ಗುಂಪುಗಳು | ಪುಟ್ಟ ಪೋಷಣಾ"
+            : "Food Groups | Putta Poshana";
+
+        return;
+    }
+
+    document.title = language === "kn"
+        ? "ಪುಟ್ಟ ಪೋಷಣಾ | Putta Poshana"
+        : "Putta Poshana | ಪುಟ್ಟ ಪೋಷಣಾ";
+}
 
 function setLanguage(language) {
     if (!translations[language]) {
@@ -82,33 +118,49 @@ function setLanguage(language) {
 
     document.documentElement.lang = language;
 
-    document.title = language === "kn"
-        ? "ಪುಟ್ಟ ಪೋಷಣಾ | Putta Poshana"
-        : "Putta Poshana | ಪುಟ್ಟ ಪೋಷಣಾ";
+    updatePageTitle(language);
 
-    document.querySelectorAll("[data-i18n]").forEach(element => {
-        const key = element.dataset.i18n;
+    document.querySelectorAll("[data-i18n]")
+        .forEach(element => {
+            const key = element.dataset.i18n;
 
-        if (translations[language][key] !== undefined) {
-            element.textContent = translations[language][key];
-        }
-    });
+            if (translations[language][key] !== undefined) {
+                element.textContent =
+                    translations[language][key];
+            }
+        });
 
-    document.querySelectorAll("[data-lang]").forEach(button => {
-        const isActive = button.dataset.lang === language;
+    document.querySelectorAll("[data-i18n-label]")
+        .forEach(element => {
+            const key = element.dataset.i18nLabel;
 
-        button.classList.toggle("active", isActive);
+            if (translations[language][key] !== undefined) {
+                element.setAttribute(
+                    "aria-label",
+                    translations[language][key]
+                );
+            }
+        });
 
-        button.setAttribute(
-            "aria-pressed",
-            String(isActive)
-        );
-    });
+    document.querySelectorAll("[data-lang]")
+        .forEach(button => {
+            const isActive =
+                button.dataset.lang === language;
 
-    const status = document.getElementById("module-status");
+            button.classList.toggle("active", isActive);
+
+            button.setAttribute(
+                "aria-pressed",
+                String(isActive)
+            );
+        });
+
+    const status =
+        document.getElementById("module-status");
 
     if (status && !status.hidden) {
-        status.textContent = translations[language].comingSoon;
+        status.textContent =
+            translations[language].comingSoon;
     }
 
     try {
@@ -117,40 +169,53 @@ function setLanguage(language) {
             language
         );
     } catch {
-        // Language switching still works without storage.
+        // Language switching works without storage.
     }
+
+    document.dispatchEvent(
+        new CustomEvent("languageChanged", {
+            detail: { language }
+        })
+    );
 }
 
-document.querySelectorAll("[data-lang]").forEach(button => {
-    button.addEventListener("click", () => {
-        setLanguage(button.dataset.lang);
+document.querySelectorAll("[data-lang]")
+    .forEach(button => {
+        button.addEventListener("click", () => {
+            setLanguage(button.dataset.lang);
+        });
     });
-});
 
-document.querySelectorAll("[data-module]").forEach(link => {
-    link.addEventListener("click", event => {
-        const moduleName = link.dataset.module;
+document.querySelectorAll("[data-module]")
+    .forEach(link => {
+        link.addEventListener("click", event => {
+            const moduleName = link.dataset.module;
 
-        if (availableModules.has(moduleName)) {
-            return;
-        }
+            if (availableModules.has(moduleName)) {
+                return;
+            }
 
-        event.preventDefault();
+            event.preventDefault();
 
-        const status = document.getElementById("module-status");
+            const status =
+                document.getElementById("module-status");
 
-        if (status) {
-            status.textContent =
-                translations[currentLanguage].comingSoon;
+            if (status) {
+                status.textContent =
+                    translations[currentLanguage].comingSoon;
 
-            status.hidden = false;
+                status.hidden = false;
 
-            status.scrollIntoView({
-                block: "nearest",
-                behavior: "instant"
-            });
-        }
+                status.scrollIntoView({
+                    block: "nearest",
+                    behavior: "instant"
+                });
+            }
+        });
     });
+
+window.addEventListener("pageshow", () => {
+    setLanguage(getSavedLanguage());
 });
 
 setLanguage(currentLanguage);

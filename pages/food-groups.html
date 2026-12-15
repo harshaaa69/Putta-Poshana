@@ -1,0 +1,229 @@
+
+<!DOCTYPE html>
+<html lang="kn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#367C45">
+
+    <title>Food Groups | Putta Poshana</title>
+
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/food-groups.css">
+
+    <script src="../data/foods.js" defer></script>
+    <script src="../js/app.js" defer></script>
+    <script src="../js/food-groups.js" defer></script>
+</head>
+
+<body data-page="food">
+
+    <header class="header">
+        <div class="header-inner">
+
+            <a href="../index.html"
+               class="brand"
+               data-i18n-label="home">
+
+                <span class="brand-icon">
+                    <svg viewBox="0 0 48 48"
+                         aria-hidden="true">
+                        <path d="M8 23L24 9L40 23"
+                              stroke="currentColor"
+                              stroke-width="4"
+                              stroke-linecap="round"
+                              stroke-linejoin="round"
+                              fill="none"/>
+                        <path d="M13 21V39H35V21"
+                              fill="currentColor"/>
+                        <path d="M21 39V28H27V39"
+                              fill="#367C45"/>
+                    </svg>
+                </span>
+
+                <span class="brand-text">
+                    <strong data-i18n="brand">
+                        ಪುಟ್ಟ ಪೋಷಣಾ
+                    </strong>
+                    <small data-i18n="home">
+                        ಮುಖಪುಟ
+                    </small>
+                </span>
+
+            </a>
+
+            <div class="language-switch"
+                 aria-label="Language">
+
+                <button type="button"
+                        data-lang="kn"
+                        class="language-button active"
+                        aria-pressed="true">
+                    ಕನ್ನಡ
+                </button>
+
+                <button type="button"
+                        data-lang="en"
+                        class="language-button"
+                        aria-pressed="false">
+                    EN
+                </button>
+
+            </div>
+
+        </div>
+    </header>
+
+    <main class="container food-page">
+
+        <section class="food-hero">
+
+            <div class="food-hero-content">
+
+                <h1 data-i18n="foodTitle">
+                    ಆಹಾರ ಗುಂಪುಗಳು
+                </h1>
+
+                <p data-i18n="foodPageDescription">
+                    ಆಹಾರದ ಬಗ್ಗೆ ತಿಳಿಯೋಣ!
+                </p>
+
+            </div>
+
+            <div class="food-hero-art"
+                 aria-hidden="true">
+
+                <svg viewBox="0 0 240 160">
+
+                    <ellipse cx="120" cy="140"
+                             rx="100" ry="10"
+                             fill="#CFDDBB"/>
+
+                    <path d="M36 70Q120 100 204 70
+                             L190 127Q120 150 50 127Z"
+                          fill="#C58D52"/>
+
+                    <path d="M60 76V132
+                             M90 83V138
+                             M120 87V140
+                             M150 83V138
+                             M180 76V132"
+                          stroke="#A76D39"
+                          stroke-width="5"/>
+
+                    <path d="M46 101Q120 126 194 101"
+                          stroke="#A76D39"
+                          stroke-width="5"
+                          fill="none"/>
+
+                    <circle cx="61" cy="56" r="28"
+                            fill="#DF6955"/>
+
+                    <path d="M61 29Q56 11 67 5"
+                          stroke="#705239"
+                          stroke-width="5"
+                          fill="none"/>
+
+                    <path d="M64 23Q73 5 94 13
+                             Q84 32 64 23"
+                          fill="#579D50"/>
+
+                    <path d="M96 57L130 72L102 123Z"
+                          fill="#EE9840"/>
+
+                    <path d="M107 60L97 33
+                             M115 60L133 32"
+                          stroke="#52964C"
+                          stroke-width="8"
+                          stroke-linecap="round"/>
+
+                    <path d="M139 40Q136 90 189 73
+                             L200 61
+                             Q203 111 165 111
+                             Q126 105 128 40Z"
+                          fill="#F4CD53"/>
+
+                    <rect x="128" y="32"
+                          width="12" height="12"
+                          rx="3"
+                          fill="#77884B"/>
+
+                    <path d="M36 70Q120 100 204 70"
+                          stroke="#DAAB70"
+                          stroke-width="13"
+                          fill="none"
+                          stroke-linecap="round"/>
+
+                </svg>
+
+            </div>
+
+        </section>
+
+        <section class="food-categories">
+
+            <h2 class="food-section-heading"
+                data-i18n="chooseFoodGroup">
+                ಆಹಾರ ಗುಂಪನ್ನು ಆರಿಸಿ
+            </h2>
+
+            <div id="food-category-list"
+                 class="food-category-list"
+                 role="group"
+                 aria-label="Food groups">
+            </div>
+
+        </section>
+
+        <section class="food-results"
+                 aria-labelledby="food-group-heading">
+
+            <div class="food-results-heading">
+
+                <h2 id="food-group-heading"></h2>
+
+                <span id="food-count"
+                      class="food-count"></span>
+
+            </div>
+
+            <div id="food-grid"
+                 class="food-grid">
+            </div>
+
+        </section>
+
+        <div class="food-navigation">
+
+            <a href="../index.html"
+               class="home-button">
+
+                <svg viewBox="0 0 24 24"
+                     aria-hidden="true">
+                    <path d="M19 12H5M5 12L12 5M5 12L12 19"
+                          fill="none"
+                          stroke="currentColor"
+                          stroke-width="2.5"
+                          stroke-linecap="round"
+                          stroke-linejoin="round"/>
+                </svg>
+
+                <span data-i18n="backHome">
+                    ಮುಖಪುಟಕ್ಕೆ ಹಿಂತಿರುಗಿ
+                </span>
+
+            </a>
+
+        </div>
+
+    </main>
+
+    <footer class="footer">
+        <span data-i18n="footer">
+            ಪುಟ್ಟ ಪೋಷಣಾ • ಮಕ್ಕಳ ಆರೋಗ್ಯಕ್ಕಾಗಿ
+        </span>
+    </footer>
+
+</body>
+</html>
