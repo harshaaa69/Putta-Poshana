@@ -1,0 +1,645 @@
+
+.parents-page {
+    width: 100%;
+    max-width: calc(
+        var(--page-max-width, 1800px) +
+        var(--page-gutter, 24px) * 2
+    );
+    padding-bottom: 40px;
+}
+
+.parents-hero {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: clamp(16px, 3vw, 40px);
+    padding: clamp(22px, 4vw, 50px);
+    border-radius: 28px;
+    background: #DDEDE1;
+    overflow: hidden;
+}
+
+.parents-hero-content {
+    flex: 1;
+    min-width: 0;
+}
+
+.parents-age-label {
+    display: inline-block;
+    padding: 7px 14px;
+    margin-bottom: 14px;
+    border-radius: 30px;
+    background: #FFFFFF;
+    color: #315D3D;
+    font-size: 14px;
+    font-weight: 750;
+}
+
+.parents-hero h1 {
+    margin: 0 0 12px;
+    color: var(--dark-green, #245C34);
+    font-size: clamp(24px, 3.2vw, 44px);
+    font-weight: 800;
+    line-height: 1.5;
+    overflow-wrap: anywhere;
+}
+
+.parents-hero p {
+    margin: 0;
+    color: #52634F;
+    font-size: clamp(14px, 1.4vw, 19px);
+    line-height: 1.8;
+}
+
+.parents-hero-art {
+    flex-shrink: 0;
+    width: clamp(110px, 22vw, 310px);
+}
+
+.parents-hero-art img {
+    display: block;
+    width: 100%;
+    height: auto;
+    border-radius: 20px;
+}
+
+.parents-section {
+    margin-top: clamp(28px, 4vw, 48px);
+    padding: clamp(20px, 3vw, 36px);
+    border: 1px solid #E5E9DF;
+    border-radius: 28px;
+    background: #FFFFFF;
+}
+
+.parents-section h2 {
+    margin: 0 0 18px;
+    color: var(--dark-green, #245C34);
+    font-size: clamp(22px, 2.6vw, 32px);
+    font-weight: 800;
+    line-height: 1.5;
+    overflow-wrap: anywhere;
+}
+
+.parents-section-description {
+    margin: 0 0 22px;
+    color: #52634F;
+    font-size: 15px;
+    line-height: 1.8;
+}
+
+/* Weekly Diet Chart */
+
+.diet-table-wrapper {
+    width: 100%;
+    overflow-x: auto;
+    border: 1px solid #DDE5D8;
+    border-radius: 16px;
+}
+
+.diet-table {
+    width: 100%;
+    border-collapse: collapse;
+    table-layout: fixed;
+}
+
+.diet-table th,
+.diet-table td {
+    padding: clamp(10px, 1.3vw, 20px);
+    border-right: 1px solid #E1E7DE;
+    border-bottom: 1px solid #E1E7DE;
+    text-align: left;
+    vertical-align: middle;
+    font-size: clamp(12px, 1.05vw, 16px);
+    line-height: 1.8;
+    overflow-wrap: anywhere;
+}
+
+.diet-table thead th {
+    background: #367C45;
+    color: #FFFFFF;
+    font-weight: 750;
+}
+
+.diet-table thead th:first-child {
+    width: 13%;
+}
+
+.diet-table tbody th {
+    background: #E7F0E1;
+    color: #245C34;
+    font-weight: 750;
+}
+
+.diet-table tbody td {
+    color: #3F5140;
+}
+
+.diet-table tbody tr:nth-child(even) td {
+    background: #F8FAF5;
+}
+
+.diet-table tr > :last-child {
+    border-right: none;
+}
+
+.diet-table tbody tr:last-child > * {
+    border-bottom: none;
+}
+
+.diet-mobile {
+    display: none;
+}
+
+.parents-note {
+    margin: 20px 0 0;
+    padding: 15px 18px;
+    border-left: 4px solid #72995D;
+    border-radius: 8px;
+    background: #F1F6EA;
+    color: #43563E;
+    font-size: 14px;
+    line-height: 1.8;
+    overflow-wrap: anywhere;
+}
+
+/* Nutrition Cards */
+
+.nutrition-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: clamp(12px, 2vw, 24px);
+}
+
+.nutrition-card {
+    min-width: 0;
+    padding: clamp(16px, 2vw, 26px);
+    border-radius: 22px;
+    background: #F0F5E9;
+    text-align: center;
+}
+
+.nutrition-card:nth-child(2) {
+    background: #FFF0D1;
+}
+
+.nutrition-card:nth-child(3) {
+    background: #F3E8DA;
+}
+
+.nutrition-card:nth-child(4) {
+    background: #E3EEF7;
+}
+
+.nutrition-image {
+    display: block;
+    width: min(100%, 160px);
+    aspect-ratio: 1;
+    margin: 0 auto 12px;
+    object-fit: contain;
+}
+
+.nutrition-card h3 {
+    margin: 0 0 10px;
+    color: #245C34;
+    font-size: clamp(17px, 1.5vw, 23px);
+    font-weight: 750;
+    line-height: 1.6;
+    overflow-wrap: anywhere;
+}
+
+.nutrition-card p {
+    margin: 0;
+    color: #52634F;
+    font-size: 14px;
+    line-height: 1.8;
+}
+
+/* Caregiver Guidance */
+
+.caregiver-habits {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+.caregiver-habits li {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 16px;
+    border-radius: 14px;
+    background: #F5F8F0;
+    color: #40543C;
+    font-size: 15px;
+    line-height: 1.8;
+}
+
+.habit-check {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 25px;
+    height: 25px;
+    flex-shrink: 0;
+    margin-top: 1px;
+    border-radius: 50%;
+    background: #DCEAD0;
+    color: #367C45;
+}
+
+.habit-check svg {
+    width: 16px;
+    height: 16px;
+}
+
+/* Medical Guidance */
+
+.medical-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: clamp(15px, 2vw, 26px);
+}
+
+.medical-card {
+    min-width: 0;
+    padding: clamp(20px, 2.5vw, 30px);
+    border: 1px solid;
+    border-radius: 22px;
+}
+
+.medical-card.consultation {
+    background: #FFF8E7;
+    border-color: #E9D7AA;
+    color: #735719;
+}
+
+.medical-card.emergency {
+    background: #FFF1ED;
+    border-color: #E9C3BC;
+    color: #963D30;
+}
+
+.medical-heading {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 18px;
+}
+
+.medical-heading h3 {
+    margin: 0;
+    font-size: clamp(18px, 1.8vw, 25px);
+    font-weight: 800;
+    line-height: 1.5;
+    overflow-wrap: anywhere;
+}
+
+.medical-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 45px;
+    height: 45px;
+    flex-shrink: 0;
+    border-radius: 14px;
+    background: rgba(255, 255, 255, 0.8);
+}
+
+.medical-icon svg {
+    width: 28px;
+    height: 28px;
+}
+
+.medical-list {
+    margin: 0;
+    padding-left: 22px;
+}
+
+.medical-list li {
+    margin-bottom: 12px;
+    font-size: 15px;
+    line-height: 1.8;
+    overflow-wrap: anywhere;
+}
+
+.medical-list li:last-child {
+    margin-bottom: 0;
+}
+
+.emergency-note {
+    margin: 20px 0 0;
+    padding: 14px;
+    border-radius: 12px;
+    background: #F8DCD4;
+    font-weight: 750;
+    font-size: 14px;
+    line-height: 1.8;
+}
+
+.parents-note.disclaimer {
+    border-color: #A6AEA0;
+    background: #F4F5F1;
+    color: #566053;
+}
+
+/* References and Navigation */
+
+.references-section h2 {
+    font-size: clamp(19px, 2vw, 25px);
+}
+
+.parents-references {
+    display: grid;
+    gap: 12px;
+    margin: 0;
+    padding-left: 20px;
+}
+
+.parents-references a {
+    color: #245C34;
+    font-size: 14px;
+    line-height: 1.7;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+    overflow-wrap: anywhere;
+}
+
+.parents-navigation {
+    display: flex;
+    justify-content: center;
+    margin-top: 28px;
+}
+
+.parents-home-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    min-height: 54px;
+    padding: 14px 26px;
+    border-radius: 40px;
+    background: #367C45;
+    color: #FFFFFF;
+    font-size: 15px;
+    font-weight: 750;
+    text-align: center;
+    line-height: 1.6;
+}
+
+.parents-home-button svg {
+    width: 22px;
+    height: 22px;
+    flex-shrink: 0;
+}
+
+.parents-home-button:focus-visible,
+.parents-references a:focus-visible,
+.diet-table-wrapper:focus-visible {
+    outline: 3px solid #367C45;
+    outline-offset: 4px;
+}
+
+/* Tablet and Mobile */
+
+@media (max-width: 1000px) {
+    .nutrition-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 850px) {
+    .diet-table-wrapper {
+        display: none;
+    }
+
+    .diet-mobile {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 16px;
+    }
+
+    .diet-day-card {
+        min-width: 0;
+        overflow: hidden;
+        border: 1px solid #DDE5D8;
+        border-radius: 16px;
+        background: #FFFFFF;
+    }
+
+    .diet-day-card h3 {
+        margin: 0;
+        padding: 13px 16px;
+        background: #367C45;
+        color: #FFFFFF;
+        font-size: 18px;
+        font-weight: 750;
+    }
+
+    .diet-day-meals {
+        margin: 0;
+        padding: 0 16px;
+    }
+
+    .diet-meal {
+        padding: 13px 0;
+        border-bottom: 1px solid #E5E9DF;
+    }
+
+    .diet-meal:last-child {
+        border-bottom: none;
+    }
+
+    .diet-meal dt {
+        margin-bottom: 4px;
+        color: #367C45;
+        font-weight: 750;
+        font-size: 13px;
+        line-height: 1.6;
+    }
+
+    .diet-meal dd {
+        margin: 0;
+        color: #40543C;
+        font-size: 14px;
+        line-height: 1.7;
+        overflow-wrap: anywhere;
+    }
+
+    .medical-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 600px) {
+    .parents-hero {
+        align-items: center;
+        gap: 12px;
+        padding: 20px 16px;
+        border-radius: 22px;
+    }
+
+    .parents-hero-art {
+        width: clamp(80px, 25vw, 125px);
+    }
+
+    .parents-hero-art img {
+        border-radius: 12px;
+    }
+
+    .parents-hero h1 {
+        font-size: clamp(19px, 5vw, 26px);
+        margin-bottom: 8px;
+    }
+
+    .parents-hero p {
+        font-size: 13px;
+    }
+
+    .parents-age-label {
+        font-size: 11px;
+        margin-bottom: 10px;
+        padding: 6px 10px;
+    }
+
+    .parents-section {
+        margin-top: 20px;
+        padding: 16px;
+        border-radius: 22px;
+    }
+
+    .parents-section h2 {
+        font-size: 22px;
+        margin-bottom: 14px;
+    }
+
+    .diet-mobile,
+    .caregiver-habits {
+        grid-template-columns: 1fr;
+    }
+
+    .nutrition-grid {
+        gap: 10px;
+    }
+
+    .nutrition-card {
+        padding: 12px 10px;
+        border-radius: 18px;
+    }
+
+    .nutrition-image {
+        max-width: 110px;
+        margin-bottom: 8px;
+    }
+
+    .nutrition-card h3 {
+        font-size: 16px;
+    }
+
+    .nutrition-card p {
+        font-size: 13px;
+    }
+
+    .caregiver-habits li {
+        padding: 13px;
+        font-size: 14px;
+    }
+
+    .medical-card {
+        padding: 17px;
+    }
+
+    .medical-heading h3 {
+        font-size: 19px;
+    }
+
+    .medical-list li {
+        font-size: 14px;
+    }
+
+    .parents-note {
+        padding: 12px;
+        font-size: 13px;
+    }
+}
+
+@media (max-width: 360px) {
+    .parents-page {
+        padding-inline: 10px;
+    }
+
+    .parents-section {
+        padding: 12px;
+    }
+
+    .nutrition-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .parents-hero {
+        flex-direction: column-reverse;
+        align-items: flex-start;
+    }
+
+    .parents-hero-art {
+        align-self: center;
+        width: 110px;
+    }
+}
+
+@media print {
+    .header,
+    .footer,
+    .parents-navigation,
+    .parents-hero-art {
+        display: none !important;
+    }
+
+    .parents-page {
+        width: 100%;
+        max-width: none;
+        padding: 0;
+    }
+
+    .parents-section {
+        margin-top: 16px;
+        padding: 10px;
+        border-radius: 0;
+    }
+
+    .diet-table-wrapper {
+        display: block !important;
+        overflow: visible;
+    }
+
+    .diet-mobile {
+        display: none !important;
+    }
+
+    .diet-table th,
+    .diet-table td {
+        padding: 6px;
+        font-size: 10px;
+    }
+
+    .diet-table tr,
+    .nutrition-card,
+    .medical-card {
+        break-inside: avoid;
+    }
+
+    .diet-table thead {
+        display: table-header-group;
+    }
+
+    .parents-section h2 {
+        break-after: avoid;
+    }
+
+    * {
+        print-color-adjust: exact;
+        -webkit-print-color-adjust: exact;
+    }
+}

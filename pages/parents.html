@@ -1,0 +1,308 @@
+
+<!DOCTYPE html>
+<html lang="kn">
+<head>
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <meta name="theme-color" content="#367C45">
+
+    <title>Parents & Anganwadi Workers | Putta Poshana</title>
+
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/parents.css">
+
+    <script src="../data/parents.js" defer></script>
+    <script src="../js/app.js" defer></script>
+    <script src="../js/parents.js" defer></script>
+</head>
+
+<body data-page="parents">
+
+    <header class="header">
+        <div class="header-inner">
+
+            <a href="../index.html"
+               class="brand"
+               data-i18n-label="home">
+
+                <span class="brand-icon">
+                    <svg viewBox="0 0 48 48"
+                         aria-hidden="true">
+
+                        <path d="M8 23L24 9L40 23"
+                              stroke="currentColor"
+                              stroke-width="4"
+                              stroke-linecap="round"
+                              stroke-linejoin="round"
+                              fill="none"/>
+
+                        <path d="M13 21V39H35V21"
+                              fill="currentColor"/>
+
+                        <path d="M21 39V28H27V39"
+                              fill="#367C45"/>
+
+                    </svg>
+                </span>
+
+                <span class="brand-text">
+                    <strong data-i18n="brand">
+                        ಪುಟ್ಟ ಪೋಷಣಾ
+                    </strong>
+
+                    <small data-i18n="home">
+                        ಮುಖಪುಟ
+                    </small>
+                </span>
+
+            </a>
+
+            <div class="language-switch"
+                 aria-label="Language">
+
+                <button type="button"
+                        data-lang="kn"
+                        class="language-button active"
+                        aria-pressed="true"
+                        lang="kn">
+                    ಕನ್ನಡ
+                </button>
+
+                <button type="button"
+                        data-lang="en"
+                        class="language-button"
+                        aria-pressed="false"
+                        lang="en">
+                    EN
+                </button>
+
+            </div>
+
+        </div>
+    </header>
+
+    <main class="container parents-page">
+
+        <section class="parents-hero">
+
+            <div class="parents-hero-content">
+
+                <span id="parents-age-label"
+                      class="parents-age-label">
+                </span>
+
+                <h1 id="parents-title"></h1>
+
+                <p id="parents-description"></p>
+
+            </div>
+
+            <div class="parents-hero-art">
+                <img src="../assets/images/home/parents.webp"
+                     alt=""
+                     decoding="async">
+            </div>
+
+        </section>
+
+        <section class="parents-section"
+                 aria-labelledby="diet-title">
+
+            <h2 id="diet-title"></h2>
+
+            <p id="diet-description"
+               class="parents-section-description">
+            </p>
+
+            <div id="diet-table-wrapper"
+                 class="diet-table-wrapper"
+                 role="region"
+                 aria-labelledby="diet-title"
+                 tabindex="0">
+
+                <table class="diet-table"
+                       aria-labelledby="diet-title">
+
+                    <thead id="diet-table-head"></thead>
+
+                    <tbody id="diet-table-body"></tbody>
+
+                </table>
+
+            </div>
+
+            <div id="diet-mobile"
+                 class="diet-mobile">
+            </div>
+
+            <p id="diet-note"
+               class="parents-note">
+            </p>
+
+        </section>
+
+        <section class="parents-section"
+                 aria-labelledby="nutrition-title">
+
+            <h2 id="nutrition-title"></h2>
+
+            <div id="nutrition-grid"
+                 class="nutrition-grid">
+            </div>
+
+        </section>
+
+        <section class="parents-section"
+                 aria-labelledby="habits-title">
+
+            <h2 id="habits-title"></h2>
+
+            <ul id="caregiver-habits"
+                class="caregiver-habits">
+            </ul>
+
+        </section>
+
+        <section class="parents-section"
+                 aria-labelledby="doctor-title">
+
+            <h2 id="doctor-title"></h2>
+
+            <div class="medical-grid">
+
+                <article class="medical-card consultation">
+
+                    <div class="medical-heading">
+
+                        <span class="medical-icon">
+                            <svg viewBox="0 0 24 24"
+                                 aria-hidden="true">
+
+                                <rect x="4" y="4"
+                                      width="16" height="17"
+                                      rx="3"
+                                      fill="none"
+                                      stroke="currentColor"
+                                      stroke-width="2"/>
+
+                                <path d="M9 3V6M15 3V6
+                                         M12 10V17
+                                         M8.5 13.5H15.5"
+                                      stroke="currentColor"
+                                      stroke-width="2"
+                                      stroke-linecap="round"/>
+
+                            </svg>
+                        </span>
+
+                        <h3 id="consultation-title"></h3>
+
+                    </div>
+
+                    <ul id="consultation-signs"
+                        class="medical-list">
+                    </ul>
+
+                </article>
+
+                <article class="medical-card emergency">
+
+                    <div class="medical-heading">
+
+                        <span class="medical-icon">
+                            <svg viewBox="0 0 24 24"
+                                 aria-hidden="true">
+
+                                <path d="M10.3 3.8L2.8 17.5
+                                         A2 2 0 0 0 4.6 20.5
+                                         H19.4
+                                         A2 2 0 0 0 21.2 17.5
+                                         L13.7 3.8
+                                         A2 2 0 0 0 10.3 3.8Z"
+                                      fill="none"
+                                      stroke="currentColor"
+                                      stroke-width="2"/>
+
+                                <path d="M12 8V13"
+                                      stroke="currentColor"
+                                      stroke-width="2.5"
+                                      stroke-linecap="round"/>
+
+                                <circle cx="12" cy="16.5"
+                                        r="1.3"
+                                        fill="currentColor"/>
+
+                            </svg>
+                        </span>
+
+                        <h3 id="emergency-title"></h3>
+
+                    </div>
+
+                    <ul id="emergency-signs"
+                        class="medical-list">
+                    </ul>
+
+                    <p id="emergency-note"
+                       class="emergency-note">
+                    </p>
+
+                </article>
+
+            </div>
+
+            <p id="parents-disclaimer"
+               class="parents-note disclaimer">
+            </p>
+
+        </section>
+
+        <section class="parents-section references-section"
+                 aria-labelledby="references-title">
+
+            <h2 id="references-title"></h2>
+
+            <ul id="parents-references"
+                class="parents-references">
+            </ul>
+
+        </section>
+
+        <div class="parents-navigation">
+
+            <a href="../index.html"
+               class="parents-home-button">
+
+                <svg viewBox="0 0 24 24"
+                     aria-hidden="true">
+
+                    <path d="M19 12H5
+                             M5 12L12 5
+                             M5 12L12 19"
+                          fill="none"
+                          stroke="currentColor"
+                          stroke-width="2.5"
+                          stroke-linecap="round"
+                          stroke-linejoin="round"/>
+
+                </svg>
+
+                <span id="parents-back-home"></span>
+
+            </a>
+
+        </div>
+
+    </main>
+
+    <footer class="footer">
+        <span data-i18n="footer">
+            ಪುಟ್ಟ ಪೋಷಣಾ • ಮಕ್ಕಳ ಆರೋಗ್ಯಕ್ಕಾಗಿ
+        </span>
+    </footer>
+
+</body>
+</html>
