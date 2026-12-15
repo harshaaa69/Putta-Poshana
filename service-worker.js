@@ -1,11 +1,8 @@
 const CACHE_PREFIX = "putta-poshana-";
 const CACHE_VERSION = "v1";
+const CACHE_NAME = CACHE_PREFIX + CACHE_VERSION;
 
-const CACHE_NAME =
-    CACHE_PREFIX + CACHE_VERSION;
-
-const APP_SCOPE =
-    new URL(self.registration.scope);
+const APP_SCOPE = new URL(self.registration.scope);
 
 const APP_FILES = [
     "./",
@@ -29,7 +26,7 @@ const APP_FILES = [
     "./css/quiz.css",
     "./css/parents.css",
 
-    // Application scripts
+    // JavaScript files
     "./js/app.js",
     "./js/pwa.js",
     "./js/food-illustrations.js",
@@ -44,7 +41,7 @@ const APP_FILES = [
     "./data/quiz.js",
     "./data/parents.js",
 
-    // Application icons
+    // PWA icons
     "./assets/icons/icon-192.png",
     "./assets/icons/icon-512.png",
     "./assets/icons/icon-maskable.png",
@@ -91,12 +88,12 @@ const APP_URLS = APP_FILES.map(
 
 const APP_URL_SET = new Set(APP_URLS);
 
-// Cache all required files during installation
+
+// Install service worker and cache application files
 self.addEventListener("install", event => {
     event.waitUntil(
         (async () => {
-            const cache =
-                await caches.open(CACHE_NAME);
+            const cache = await caches.open(CACHE_NAME);
 
             const requests = APP_URLS.map(
                 url => new Request(url, {
@@ -107,13 +104,14 @@ self.addEventListener("install", event => {
             await cache.addAll(requests);
 
             console.log(
-                "Putta Poshana: Offline assets cached."
+                "Putta Poshana: All offline assets cached."
             );
         })()
     );
 });
 
-// Remove outdated application caches
+
+// Activate service worker and remove outdated caches
 self.addEventListener("activate", event => {
     event.waitUntil(
         (async () => {
@@ -131,41 +129,55 @@ self.addEventListener("activate", event => {
             await self.clients.claim();
 
             console.log(
-                "Putta Poshana: Service worker active."
+                "Putta Poshana: Service worker activated."
             );
         })()
     );
 });
 
+
+// Cache-first strategy for application resources
 async function serveAppFile(request) {
     const cache = await caches.open(CACHE_NAME);
 
     const url = new URL(request.url);
 
-    // Ignore query parameters for known static assets
     url.search = "";
     url.hash = "";
 
-    const cachedResponse =
-        await cache.match(url.href);
+    const cachedResponse = await cache.match(url.href);
 
     if (cachedResponse) {
         return cachedResponse;
     }
 
-    const response = await fetch(request);
+    try {
+        const response = await fetch(request);
 
-    if (response.ok) {
-        await cache.put(
-            url.href,
-            response.clone()
+        if (response.ok) {
+            await cache.put(
+                url.href,
+                response.clone()
+            );
+        }
+
+        return response;
+
+    } catch (error) {
+        return new Response(
+            "This resource is currently unavailable.",
+            {
+                status: 503,
+                headers: {
+                    "Content-Type": "text/plain; charset=utf-8"
+                }
+            }
         );
     }
-
-    return response;
 }
 
-// Serve known application files from the cache
+
+// Intercept requests for known application files
 self.addEventListener("fetch", event => {
     const request = event.request;
 
@@ -175,8 +187,7 @@ self.addEventListener("fetch", event => {
 
     const url = new URL(request.url);
 
-    // Do not interfere with other websites
-    // or external medical reference links
+    // Ignore external websites
     if (
         url.origin !== APP_SCOPE.origin ||
         !url.pathname.startsWith(APP_SCOPE.pathname)

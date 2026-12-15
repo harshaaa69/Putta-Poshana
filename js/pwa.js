@@ -2,18 +2,12 @@
     "use strict";
 
     if (!("serviceWorker" in navigator)) {
-        console.info(
-            "Service workers are not supported."
-        );
-
+        console.info("Service workers are not supported.");
         return;
     }
 
     if (!window.isSecureContext) {
-        console.info(
-            "PWA requires HTTPS or localhost."
-        );
-
+        console.info("PWA requires HTTPS or localhost.");
         return;
     }
 
@@ -23,10 +17,7 @@
         return;
     }
 
-    const appRoot = new URL(
-        "../",
-        currentScript.src
-    );
+    const appRoot = new URL("../", currentScript.src);
 
     const serviceWorkerURL = new URL(
         "service-worker.js",
