@@ -1,0 +1,354 @@
+
+<!DOCTYPE html>
+<html lang="kn">
+<head>
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <meta name="theme-color" content="#367C45">
+
+    <title>Fun Quiz | Putta Poshana</title>
+
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/quiz.css">
+
+    <script src="../data/foods.js" defer></script>
+    <script src="../data/quiz.js" defer></script>
+    <script src="../js/food-illustrations.js" defer></script>
+    <script src="../js/app.js" defer></script>
+    <script src="../js/quiz.js" defer></script>
+</head>
+
+<body data-page="quiz">
+
+    <header class="header">
+        <div class="header-inner">
+
+            <a href="../index.html"
+               class="brand"
+               data-i18n-label="home">
+
+                <span class="brand-icon">
+                    <svg viewBox="0 0 48 48"
+                         aria-hidden="true">
+
+                        <path d="M8 23L24 9L40 23"
+                              stroke="currentColor"
+                              stroke-width="4"
+                              stroke-linecap="round"
+                              stroke-linejoin="round"
+                              fill="none"/>
+
+                        <path d="M13 21V39H35V21"
+                              fill="currentColor"/>
+
+                        <path d="M21 39V28H27V39"
+                              fill="#367C45"/>
+
+                    </svg>
+                </span>
+
+                <span class="brand-text">
+
+                    <strong data-i18n="brand">
+                        ಪುಟ್ಟ ಪೋಷಣಾ
+                    </strong>
+
+                    <small data-i18n="home">
+                        ಮುಖಪುಟ
+                    </small>
+
+                </span>
+
+            </a>
+
+            <div class="language-switch"
+                 aria-label="Language">
+
+                <button type="button"
+                        data-lang="kn"
+                        class="language-button active"
+                        aria-pressed="true"
+                        lang="kn">
+                    ಕನ್ನಡ
+                </button>
+
+                <button type="button"
+                        data-lang="en"
+                        class="language-button"
+                        aria-pressed="false"
+                        lang="en">
+                    EN
+                </button>
+
+            </div>
+
+        </div>
+    </header>
+
+    <main class="container quiz-page">
+
+        <section class="quiz-hero">
+
+            <div class="quiz-hero-content">
+
+                <h1 data-i18n="quizTitle">
+                    ಮೋಜಿನ ರಸಪ್ರಶ್ನೆ
+                </h1>
+
+                <p data-i18n="quizInstructions">
+                    ಚಿತ್ರಗಳನ್ನು ನೋಡಿ ಸರಿಯಾದ ಉತ್ತರವನ್ನು ಆರಿಸಿ.
+                </p>
+
+            </div>
+
+            <div class="quiz-hero-art">
+
+                <img src="../assets/images/home/quiz.webp"
+                     alt=""
+                     decoding="async">
+
+            </div>
+
+        </section>
+
+        <section id="quiz-board"
+                 class="quiz-board">
+
+            <div class="quiz-progress-header">
+
+                <span id="quiz-question-count"
+                      class="quiz-question-count">
+                </span>
+
+                <div class="quiz-score-badge">
+
+                    <svg viewBox="0 0 32 32"
+                         aria-hidden="true">
+
+                        <path d="M16 2L20 11L30 12
+                                 L23 19L25 29L16 24
+                                 L7 29L9 19L2 12L12 11Z"
+                              fill="#F4BD4D"
+                              stroke="#D99B32"
+                              stroke-width="1.5"/>
+
+                    </svg>
+
+                    <span id="quiz-live-score">0</span>
+
+                </div>
+
+            </div>
+
+            <div id="quiz-progress-track"
+                 class="quiz-progress-track"
+                 role="progressbar"
+                 aria-valuemin="0"
+                 aria-valuemax="10"
+                 aria-valuenow="0"
+                 aria-label="Quiz progress">
+
+                <div id="quiz-progress-fill"
+                     class="quiz-progress-fill">
+                </div>
+
+            </div>
+
+            <div class="quiz-question-area">
+
+                <h2 id="quiz-question"
+                    tabindex="-1">
+                </h2>
+
+                <div id="quiz-options"
+                     class="quiz-options">
+                </div>
+
+            </div>
+
+            <div id="quiz-feedback"
+                 class="quiz-feedback"
+                 role="status"
+                 aria-live="polite"
+                 aria-atomic="true">
+
+                <span id="quiz-feedback-icon"
+                      class="quiz-feedback-icon"
+                      aria-hidden="true">
+                </span>
+
+                <span id="quiz-feedback-text"></span>
+
+            </div>
+
+            <button id="quiz-next"
+                    type="button"
+                    class="quiz-primary-button"
+                    hidden>
+
+                <span id="quiz-next-label"
+                      data-i18n="nextQuestion">
+                    ಮುಂದಿನ ಪ್ರಶ್ನೆ
+                </span>
+
+                <svg viewBox="0 0 24 24"
+                     aria-hidden="true">
+
+                    <path d="M5 12H19
+                             M12 5L19 12L12 19"
+                          fill="none"
+                          stroke="currentColor"
+                          stroke-width="2.5"
+                          stroke-linecap="round"
+                          stroke-linejoin="round"/>
+
+                </svg>
+
+            </button>
+
+        </section>
+
+        <section id="quiz-result"
+                 class="quiz-result"
+                 hidden>
+
+            <div class="quiz-trophy">
+
+                <svg viewBox="0 0 180 160"
+                     aria-hidden="true">
+
+                    <path d="M45 22H18V45
+                             Q18 77 56 77
+                             M135 22H162V45
+                             Q162 77 124 77"
+                          fill="none"
+                          stroke="#D99B32"
+                          stroke-width="9"
+                          stroke-linecap="round"/>
+
+                    <path d="M45 8H135V51
+                             Q135 95 90 103
+                             Q45 95 45 51Z"
+                          fill="#F4BD4D"/>
+
+                    <path d="M58 14V48
+                             Q58 67 72 76"
+                          stroke="#FFE39B"
+                          stroke-width="7"
+                          fill="none"
+                          stroke-linecap="round"/>
+
+                    <path d="M90 24L98 42L118 44
+                             L103 58L107 78L90 68
+                             L73 78L77 58L62 44L82 42Z"
+                          fill="#FFF5CF"/>
+
+                    <rect x="80" y="94"
+                          width="20" height="35"
+                          rx="5"
+                          fill="#D99B32"/>
+
+                    <rect x="53" y="125"
+                          width="74" height="17"
+                          rx="6"
+                          fill="#E8AD3D"/>
+
+                    <rect x="40" y="140"
+                          width="100" height="13"
+                          rx="5"
+                          fill="#BD8031"/>
+
+                </svg>
+
+            </div>
+
+            <h2 id="quiz-result-title"
+                tabindex="-1"
+                data-i18n="quizCompleted">
+                ರಸಪ್ರಶ್ನೆ ಪೂರ್ಣಗೊಂಡಿದೆ!
+            </h2>
+
+            <p class="quiz-result-label"
+               data-i18n="yourScore">
+                ನಿಮ್ಮ ಅಂಕ
+            </p>
+
+            <div id="quiz-final-score"
+                 class="quiz-final-score">
+                0 / 10
+            </div>
+
+            <div id="quiz-result-stars"
+                 class="quiz-result-stars"
+                 aria-hidden="true">
+            </div>
+
+            <p id="quiz-result-message"
+               class="quiz-result-message">
+            </p>
+
+            <button id="quiz-restart"
+                    type="button"
+                    class="quiz-primary-button">
+
+                <svg viewBox="0 0 24 24"
+                     aria-hidden="true">
+
+                    <path d="M3 11A9 9 0 1 1 6 19
+                             M3 5V11H9"
+                          fill="none"
+                          stroke="currentColor"
+                          stroke-width="2.5"
+                          stroke-linecap="round"
+                          stroke-linejoin="round"/>
+
+                </svg>
+
+                <span data-i18n="playAgain">
+                    ಮತ್ತೆ ಆಟವಾಡಿ
+                </span>
+
+            </button>
+
+        </section>
+
+        <div class="quiz-navigation">
+
+            <a href="../index.html"
+               class="quiz-home-button">
+
+                <svg viewBox="0 0 24 24"
+                     aria-hidden="true">
+
+                    <path d="M19 12H5
+                             M5 12L12 5
+                             M5 12L12 19"
+                          fill="none"
+                          stroke="currentColor"
+                          stroke-width="2.5"
+                          stroke-linecap="round"
+                          stroke-linejoin="round"/>
+
+                </svg>
+
+                <span data-i18n="backHome">
+                    ಮುಖಪುಟಕ್ಕೆ ಹಿಂತಿರುಗಿ
+                </span>
+
+            </a>
+
+        </div>
+
+    </main>
+
+    <footer class="footer">
+        <span data-i18n="footer">
+            ಪುಟ್ಟ ಪೋಷಣಾ • ಮಕ್ಕಳ ಆರೋಗ್ಯಕ್ಕಾಗಿ
+        </span>
+    </footer>
+
+</body>
+</html>

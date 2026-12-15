@@ -67,7 +67,37 @@ const translations = {
 
         plateComplete: "ತುಂಬಾ ಚೆನ್ನಾಗಿದೆ! ನಿಮ್ಮ ತಟ್ಟೆ ಪೂರ್ಣವಾಗಿದೆ!",
 
-        resetPlate: "ಮತ್ತೆ ಪ್ರಾರಂಭಿಸಿ"
+        resetPlate: "ಮತ್ತೆ ಪ್ರಾರಂಭಿಸಿ",
+
+        quizInstructions: "ಚಿತ್ರಗಳನ್ನು ನೋಡಿ ಸರಿಯಾದ ಉತ್ತರವನ್ನು ಆರಿಸಿ.",
+
+        question: "ಪ್ರಶ್ನೆ",
+
+        quizProgress: "ರಸಪ್ರಶ್ನೆಯ ಪ್ರಗತಿ",
+
+        tapCorrectPicture: "ಸರಿಯಾದ ಚಿತ್ರವನ್ನು ಒತ್ತಿ.",
+
+        correctAnswer: "ಸರಿಯಾದ ಉತ್ತರ",
+
+        incorrectAnswer: "ತಪ್ಪಾದ ಉತ್ತರ",
+
+        goodTry: "ಒಳ್ಳೆಯ ಪ್ರಯತ್ನ! ಸರಿಯಾದ ಉತ್ತರವನ್ನು ನೋಡಿ.",
+
+        nextQuestion: "ಮುಂದಿನ ಪ್ರಶ್ನೆ",
+
+        seeResults: "ಫಲಿತಾಂಶ ನೋಡಿ",
+
+        quizCompleted: "ರಸಪ್ರಶ್ನೆ ಪೂರ್ಣಗೊಂಡಿದೆ!",
+
+        yourScore: "ನಿಮ್ಮ ಅಂಕ",
+
+        quizPerfect: "ಅದ್ಭುತ! ಎಲ್ಲಾ ಉತ್ತರಗಳು ಸರಿಯಾಗಿವೆ!",
+
+        quizGreat: "ತುಂಬಾ ಚೆನ್ನಾಗಿದೆ! ಇನ್ನಷ್ಟು ಕಲಿಯೋಣ!",
+
+        quizGood: "ಒಳ್ಳೆಯ ಪ್ರಯತ್ನ! ಇನ್ನಷ್ಟು ಅಭ್ಯಾಸ ಮಾಡೋಣ!",
+
+        quizKeepLearning: "ಚೆನ್ನಾಗಿ ಪ್ರಯತ್ನಿಸಿದ್ದೀರಿ! ಮತ್ತೆ ಕಲಿಯೋಣ, ಆಟವಾಡೋಣ!"
     },
 
     en: {
@@ -137,14 +167,45 @@ const translations = {
 
         plateComplete: "Very Good! Your plate is complete!",
 
-        resetPlate: "Start Again"
+        resetPlate: "Start Again",
+
+        quizInstructions: "Look at the pictures and choose the correct answer.",
+
+        question: "Question",
+
+        quizProgress: "Quiz progress",
+
+        tapCorrectPicture: "Tap the correct picture.",
+
+        correctAnswer: "Correct answer",
+
+        incorrectAnswer: "Incorrect answer",
+
+        goodTry: "Good Try! Look at the correct answer.",
+
+        nextQuestion: "Next Question",
+
+        seeResults: "See Results",
+
+        quizCompleted: "Quiz Completed!",
+
+        yourScore: "Your Score",
+
+        quizPerfect: "Excellent! You got every answer right!",
+
+        quizGreat: "Great job! Keep learning!",
+
+        quizGood: "Good effort! Keep practising!",
+
+        quizKeepLearning: "Well tried! Let's learn and play again!"
     }
 };
 
 const availableModules = new Set([
     "food",
     "game",
-    "plate"
+    "plate",
+    "quiz"
 ]);
 
 function getSavedLanguage() {
@@ -184,6 +245,14 @@ function updatePageTitle(language) {
         document.title = language === "kn"
             ? "ನನ್ನ ಸಮತೋಲಿತ ಊಟ | ಪುಟ್ಟ ಪೋಷಣಾ"
             : "My Balanced Plate | Putta Poshana";
+
+        return;
+    }
+
+    if (page === "quiz") {
+        document.title = language === "kn"
+            ? "ಮೋಜಿನ ರಸಪ್ರಶ್ನೆ | ಪುಟ್ಟ ಪೋಷಣಾ"
+            : "Fun Quiz | Putta Poshana";
 
         return;
     }
