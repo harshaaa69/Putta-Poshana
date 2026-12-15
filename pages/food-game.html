@@ -1,0 +1,415 @@
+
+<!DOCTYPE html>
+<html lang="kn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#367C45">
+
+    <title>Food Sorting Game | Putta Poshana</title>
+
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/food-game.css">
+
+    <script src="../data/foods.js" defer></script>
+    <script src="../js/app.js" defer></script>
+    <script src="../js/food-game.js" defer></script>
+</head>
+
+<body data-page="game">
+
+    <header class="header">
+        <div class="header-inner">
+
+            <a href="../index.html"
+               class="brand"
+               data-i18n-label="home">
+
+                <span class="brand-icon">
+                    <svg viewBox="0 0 48 48"
+                         aria-hidden="true">
+                        <path d="M8 23L24 9L40 23"
+                              stroke="currentColor"
+                              stroke-width="4"
+                              stroke-linecap="round"
+                              stroke-linejoin="round"
+                              fill="none"/>
+                        <path d="M13 21V39H35V21"
+                              fill="currentColor"/>
+                        <path d="M21 39V28H27V39"
+                              fill="#367C45"/>
+                    </svg>
+                </span>
+
+                <span class="brand-text">
+                    <strong data-i18n="brand">
+                        ಪುಟ್ಟ ಪೋಷಣಾ
+                    </strong>
+                    <small data-i18n="home">
+                        ಮುಖಪುಟ
+                    </small>
+                </span>
+
+            </a>
+
+            <div class="language-switch"
+                 aria-label="Language">
+
+                <button type="button"
+                        data-lang="kn"
+                        class="language-button active"
+                        aria-pressed="true"
+                        lang="kn">
+                    ಕನ್ನಡ
+                </button>
+
+                <button type="button"
+                        data-lang="en"
+                        class="language-button"
+                        aria-pressed="false"
+                        lang="en">
+                    EN
+                </button>
+
+            </div>
+
+        </div>
+    </header>
+
+    <main class="container game-page">
+
+        <section class="game-heading">
+
+            <h1 data-i18n="gameTitle">
+                ಆರೋಗ್ಯಕರ ಆಹಾರದ ಆಟ
+            </h1>
+
+            <p data-i18n="gameInstructions">
+                ಆಹಾರವನ್ನು ಸರಿಯಾದ ಬುಟ್ಟಿಗೆ ಹಾಕಿ ಅಥವಾ
+                ಬುಟ್ಟಿಯನ್ನು ಒತ್ತಿ.
+            </p>
+
+        </section>
+
+        <section id="game-board"
+                 class="game-board">
+
+            <div class="game-progress">
+
+                <div class="progress-details">
+
+                    <span id="round-label"
+                          class="round-label">
+                    </span>
+
+                    <div class="star-score">
+
+                        <svg viewBox="0 0 32 32"
+                             aria-hidden="true">
+                            <path d="M16 2L20 11L30 12
+                                     L23 19L25 29L16 24
+                                     L7 29L9 19L2 12
+                                     L12 11Z"
+                                  fill="#F4BD4D"
+                                  stroke="#D99B32"
+                                  stroke-width="1.5"/>
+                        </svg>
+
+                        <span id="star-count">0 / 10</span>
+
+                    </div>
+
+                </div>
+
+                <div id="progress-track"
+                     class="progress-track"
+                     role="progressbar"
+                     aria-valuemin="0"
+                     aria-valuemax="10"
+                     aria-valuenow="0"
+                     aria-label="Game progress">
+
+                    <div id="progress-fill"
+                         class="progress-fill">
+                    </div>
+
+                </div>
+
+            </div>
+
+            <div class="food-stage">
+
+                <div id="draggable-food"
+                     class="draggable-food">
+
+                    <div id="game-food-art"
+                         class="game-food-art">
+                    </div>
+
+                    <h2 id="game-food-name"></h2>
+
+                </div>
+
+            </div>
+
+            <p class="basket-instruction"
+               data-i18n="chooseBasket">
+                ಸರಿಯಾದ ಬುಟ್ಟಿಯನ್ನು ಆರಿಸಿ
+            </p>
+
+            <div class="basket-grid">
+
+                <button type="button"
+                        class="basket healthy-basket"
+                        data-basket="healthy">
+
+                    <div class="basket-art">
+
+                        <svg viewBox="0 0 200 145"
+                             aria-hidden="true">
+
+                            <path d="M48 51
+                                     Q44 9 100 9
+                                     Q156 9 152 51"
+                                  fill="none"
+                                  stroke="#367C45"
+                                  stroke-width="10"
+                                  stroke-linecap="round"/>
+
+                            <ellipse cx="100" cy="130"
+                                     rx="70" ry="8"
+                                     fill="#C0D8AE"/>
+
+                            <path d="M22 54H178
+                                     L160 125H40Z"
+                                  fill="#529D59"/>
+
+                            <path d="M38 75H162
+                                     M35 94H165
+                                     M56 58L63 124
+                                     M84 58L87 124
+                                     M116 58L113 124
+                                     M144 58L137 124"
+                                  stroke="#408A4B"
+                                  stroke-width="4"/>
+
+                            <rect x="16" y="45"
+                                  width="168" height="19"
+                                  rx="7"
+                                  fill="#367C45"/>
+
+                            <circle cx="100" cy="91"
+                                    r="25"
+                                    fill="#FFFFFF"/>
+
+                            <path d="M86 91L96 101L115 81"
+                                  fill="none"
+                                  stroke="#367C45"
+                                  stroke-width="7"
+                                  stroke-linecap="round"
+                                  stroke-linejoin="round"/>
+
+                        </svg>
+
+                    </div>
+
+                    <span data-i18n="healthyFood">
+                        ಆರೋಗ್ಯಕರ ಆಹಾರ
+                    </span>
+
+                </button>
+
+                <button type="button"
+                        class="basket junk-basket"
+                        data-basket="junk">
+
+                    <div class="basket-art">
+
+                        <svg viewBox="0 0 200 145"
+                             aria-hidden="true">
+
+                            <path d="M48 51
+                                     Q44 9 100 9
+                                     Q156 9 152 51"
+                                  fill="none"
+                                  stroke="#B94C42"
+                                  stroke-width="10"
+                                  stroke-linecap="round"/>
+
+                            <ellipse cx="100" cy="130"
+                                     rx="70" ry="8"
+                                     fill="#E8BDB5"/>
+
+                            <path d="M22 54H178
+                                     L160 125H40Z"
+                                  fill="#E4786B"/>
+
+                            <path d="M38 75H162
+                                     M35 94H165
+                                     M56 58L63 124
+                                     M84 58L87 124
+                                     M116 58L113 124
+                                     M144 58L137 124"
+                                  stroke="#CB6257"
+                                  stroke-width="4"/>
+
+                            <rect x="16" y="45"
+                                  width="168" height="19"
+                                  rx="7"
+                                  fill="#B94C42"/>
+
+                            <circle cx="100" cy="91"
+                                    r="25"
+                                    fill="#FFFFFF"/>
+
+                            <path d="M89 80L111 102
+                                     M111 80L89 102"
+                                  fill="none"
+                                  stroke="#B94C42"
+                                  stroke-width="7"
+                                  stroke-linecap="round"/>
+
+                        </svg>
+
+                    </div>
+
+                    <span data-i18n="junkFood">
+                        ಜಂಕ್ ಫುಡ್
+                    </span>
+
+                </button>
+
+            </div>
+
+            <div id="game-feedback"
+                 class="game-feedback"
+                 role="status"
+                 aria-live="polite"
+                 aria-atomic="true">
+
+                <span id="feedback-icon"
+                      class="feedback-icon"
+                      aria-hidden="true">
+                </span>
+
+                <span id="feedback-message"></span>
+
+            </div>
+
+        </section>
+
+        <section id="game-result"
+                 class="game-result"
+                 hidden>
+
+            <div class="trophy-art">
+
+                <svg viewBox="0 0 180 160"
+                     aria-hidden="true">
+
+                    <path d="M45 22H18V45
+                             Q18 77 56 77
+                             M135 22H162V45
+                             Q162 77 124 77"
+                          fill="none"
+                          stroke="#D99B32"
+                          stroke-width="9"
+                          stroke-linecap="round"/>
+
+                    <path d="M45 8H135V51
+                             Q135 95 90 103
+                             Q45 95 45 51Z"
+                          fill="#F4BD4D"/>
+
+                    <path d="M58 14V48
+                             Q58 67 72 76"
+                          fill="none"
+                          stroke="#FFE39B"
+                          stroke-width="7"
+                          stroke-linecap="round"/>
+
+                    <path d="M90 24L98 42L118 44
+                             L103 58L107 78L90 68
+                             L73 78L77 58L62 44
+                             L82 42Z"
+                          fill="#FFF5CF"/>
+
+                    <rect x="80" y="94"
+                          width="20" height="35"
+                          rx="5"
+                          fill="#D99B32"/>
+
+                    <rect x="53" y="125"
+                          width="74" height="17"
+                          rx="6"
+                          fill="#E8AD3D"/>
+
+                    <rect x="40" y="140"
+                          width="100" height="13"
+                          rx="5"
+                          fill="#BD8031"/>
+
+                </svg>
+
+            </div>
+
+            <h2 id="result-title"
+                tabindex="-1"
+                data-i18n="gameCompleted">
+                ತುಂಬಾ ಚೆನ್ನಾಗಿದೆ!
+            </h2>
+
+            <div id="result-stars"
+                 class="result-stars"
+                 aria-hidden="true">
+            </div>
+
+            <p id="result-score"
+               class="result-score">
+            </p>
+
+            <button id="play-again"
+                    type="button"
+                    class="game-primary-button"
+                    data-i18n="playAgain">
+                ಮತ್ತೆ ಆಟವಾಡಿ
+            </button>
+
+        </section>
+
+        <div class="game-navigation">
+
+            <a href="../index.html"
+               class="game-home-button">
+
+                <svg viewBox="0 0 24 24"
+                     aria-hidden="true">
+                    <path d="M19 12H5
+                             M5 12L12 5
+                             M5 12L12 19"
+                          fill="none"
+                          stroke="currentColor"
+                          stroke-width="2.5"
+                          stroke-linecap="round"
+                          stroke-linejoin="round"/>
+                </svg>
+
+                <span data-i18n="backHome">
+                    ಮುಖಪುಟಕ್ಕೆ ಹಿಂತಿರುಗಿ
+                </span>
+
+            </a>
+
+        </div>
+
+    </main>
+
+    <footer class="footer">
+        <span data-i18n="footer">
+            ಪುಟ್ಟ ಪೋಷಣಾ • ಮಕ್ಕಳ ಆರೋಗ್ಯಕ್ಕಾಗಿ
+        </span>
+    </footer>
+
+</body>
+</html>

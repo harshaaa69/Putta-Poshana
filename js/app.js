@@ -29,12 +29,27 @@ const translations = {
         comingSoon: "ಈ ವಿಭಾಗದ ಅಭಿವೃದ್ಧಿ ಇನ್ನೂ ಪೂರ್ಣಗೊಂಡಿಲ್ಲ.",
 
         home: "ಮುಖಪುಟ",
-
         backHome: "ಮುಖಪುಟಕ್ಕೆ ಹಿಂತಿರುಗಿ",
 
         foodPageDescription: "ಆಹಾರದ ಬಗ್ಗೆ ತಿಳಿಯೋಣ!",
+        chooseFoodGroup: "ಆಹಾರ ಗುಂಪನ್ನು ಆರಿಸಿ",
 
-        chooseFoodGroup: "ಆಹಾರ ಗುಂಪನ್ನು ಆರಿಸಿ"
+        gameInstructions: "ಆಹಾರವನ್ನು ಸರಿಯಾದ ಬುಟ್ಟಿಗೆ ಹಾಕಿ ಅಥವಾ ಬುಟ್ಟಿಯನ್ನು ಒತ್ತಿ.",
+
+        chooseBasket: "ಸರಿಯಾದ ಬುಟ್ಟಿಯನ್ನು ಆರಿಸಿ",
+
+        healthyFood: "ಆರೋಗ್ಯಕರ ಆಹಾರ",
+        junkFood: "ಜಂಕ್ ಫುಡ್",
+
+        round: "ಸುತ್ತು",
+        veryGood: "ತುಂಬಾ ಚೆನ್ನಾಗಿದೆ!",
+        tryAgain: "ಮತ್ತೊಮ್ಮೆ ಪ್ರಯತ್ನಿಸಿ!",
+
+        gameCompleted: "ತುಂಬಾ ಚೆನ್ನಾಗಿದೆ!",
+        starsEarned: "ನಕ್ಷತ್ರಗಳು",
+        playAgain: "ಮತ್ತೆ ಆಟವಾಡಿ",
+
+        gameProgress: "ಆಟದ ಪ್ರಗತಿ"
     },
 
     en: {
@@ -66,17 +81,33 @@ const translations = {
         comingSoon: "This module is still under development.",
 
         home: "Home",
-
         backHome: "Back to Home",
 
         foodPageDescription: "Let's learn about our food!",
+        chooseFoodGroup: "Choose a Food Group",
 
-        chooseFoodGroup: "Choose a Food Group"
+        gameInstructions: "Drag the food into the right basket or tap the basket.",
+
+        chooseBasket: "Choose the right basket",
+
+        healthyFood: "Healthy Food",
+        junkFood: "Junk Food",
+
+        round: "Round",
+        veryGood: "Very Good!",
+        tryAgain: "Try Again!",
+
+        gameCompleted: "Well Done!",
+        starsEarned: "Stars Earned",
+        playAgain: "Play Again",
+
+        gameProgress: "Game progress"
     }
 };
 
 const availableModules = new Set([
-    "food"
+    "food",
+    "game"
 ]);
 
 function getSavedLanguage() {
@@ -100,6 +131,14 @@ function updatePageTitle(language) {
         document.title = language === "kn"
             ? "ಆಹಾರ ಗುಂಪುಗಳು | ಪುಟ್ಟ ಪೋಷಣಾ"
             : "Food Groups | Putta Poshana";
+
+        return;
+    }
+
+    if (page === "game") {
+        document.title = language === "kn"
+            ? "ಆರೋಗ್ಯಕರ ಆಹಾರದ ಆಟ | ಪುಟ್ಟ ಪೋಷಣಾ"
+            : "Healthy vs Junk Food | Putta Poshana";
 
         return;
     }
@@ -147,7 +186,10 @@ function setLanguage(language) {
             const isActive =
                 button.dataset.lang === language;
 
-            button.classList.toggle("active", isActive);
+            button.classList.toggle(
+                "active",
+                isActive
+            );
 
             button.setAttribute(
                 "aria-pressed",
