@@ -1,3 +1,10 @@
+const kannadaAppreciations = [
+    "ಶಭಾಷ್!",
+    "ಭೇಷ್!",
+    "ಅದ್ಭುತ!",
+    "ವಾಹ್! ಸರಿಯಾದ ಉತ್ತರ!",
+    "ಸೂಪರ್!"
+];
 
 const translations = {
     kn: {
@@ -42,10 +49,18 @@ const translations = {
         junkFood: "ಜಂಕ್ ಫುಡ್",
 
         round: "ಸುತ್ತು",
-        veryGood: "ತುಂಬಾ ಚೆನ್ನಾಗಿದೆ!",
+
+        get veryGood() {
+            const index = Math.floor(
+                Math.random() * kannadaAppreciations.length
+            );
+
+            return kannadaAppreciations[index];
+        },
+
         tryAgain: "ಮತ್ತೊಮ್ಮೆ ಪ್ರಯತ್ನಿಸಿ!",
 
-        gameCompleted: "ತುಂಬಾ ಚೆನ್ನಾಗಿದೆ!",
+        gameCompleted: "ಶಭಾಷ್! ಆಟವನ್ನು ಪೂರ್ಣಗೊಳಿಸಿದ್ದೀರಿ!",
         starsEarned: "ನಕ್ಷತ್ರಗಳು",
         playAgain: "ಮತ್ತೆ ಆಟವಾಡಿ",
 
@@ -65,7 +80,7 @@ const translations = {
 
         foodAdded: "ಚೆನ್ನಾಗಿದೆ! ಉಳಿದ ಆಹಾರ ಗುಂಪುಗಳನ್ನೂ ಆರಿಸಿ.",
 
-        plateComplete: "ತುಂಬಾ ಚೆನ್ನಾಗಿದೆ! ನಿಮ್ಮ ತಟ್ಟೆ ಪೂರ್ಣವಾಗಿದೆ!",
+        plateComplete: "ಶಭಾಷ್! ನಿಮ್ಮ ತಟ್ಟೆ ಪೂರ್ಣವಾಗಿದೆ!",
 
         resetPlate: "ಮತ್ತೆ ಪ್ರಾರಂಭಿಸಿ",
 
@@ -93,7 +108,7 @@ const translations = {
 
         quizPerfect: "ಅದ್ಭುತ! ಎಲ್ಲಾ ಉತ್ತರಗಳು ಸರಿಯಾಗಿವೆ!",
 
-        quizGreat: "ತುಂಬಾ ಚೆನ್ನಾಗಿದೆ! ಇನ್ನಷ್ಟು ಕಲಿಯೋಣ!",
+        quizGreat: "ಶಭಾಷ್! ಇನ್ನಷ್ಟು ಕಲಿಯೋಣ!",
 
         quizGood: "ಒಳ್ಳೆಯ ಪ್ರಯತ್ನ! ಇನ್ನಷ್ಟು ಅಭ್ಯಾಸ ಮಾಡೋಣ!",
 
