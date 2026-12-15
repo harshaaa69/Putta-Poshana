@@ -3,51 +3,83 @@
 <html lang="kn">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
     <meta name="theme-color" content="#367C45">
-    <meta name="description" content="Interactive bilingual nutrition education for children.">
+
+    <meta name="description"
+          content="Interactive bilingual nutrition education for children.">
 
     <title>Putta Poshana | ಪುಟ್ಟ ಪೋಷಣಾ</title>
 
     <link rel="stylesheet" href="./css/style.css">
+    <link rel="stylesheet" href="./css/home.css">
+
     <script src="./js/app.js" defer></script>
 </head>
-<body>
+
+<body class="home-page">
 
     <header class="header">
         <div class="header-inner">
 
             <a href="./index.html" class="brand">
+
                 <span class="brand-icon">
-                    <svg viewBox="0 0 48 48" aria-hidden="true">
+
+                    <svg viewBox="0 0 48 48"
+                         aria-hidden="true">
+
                         <path d="M24 38V17"
                               stroke="currentColor"
                               stroke-width="3"
                               stroke-linecap="round"/>
+
                         <path d="M24 27C8 27 8 10 24 16Z"
                               fill="currentColor"/>
+
                         <path d="M24 28C40 27 41 10 25 17Z"
                               fill="currentColor"/>
+
                     </svg>
+
                 </span>
 
                 <span class="brand-text">
-                    <strong data-i18n="brand">ಪುಟ್ಟ ಪೋಷಣಾ</strong>
-                    <small data-i18n="brandSub">Putta Poshana</small>
+
+                    <strong data-i18n="brand">
+                        ಪುಟ್ಟ ಪೋಷಣಾ
+                    </strong>
+
+                    <small data-i18n="brandSub">
+                        Putta Poshana
+                    </small>
+
                 </span>
+
             </a>
 
-            <div class="language-switch" aria-label="Language">
-                <button type="button" data-lang="kn"
+            <div class="language-switch"
+                 aria-label="Language">
+
+                <button type="button"
+                        data-lang="kn"
                         class="language-button active"
-                        aria-pressed="true" lang="kn">
+                        aria-pressed="true"
+                        lang="kn">
                     ಕನ್ನಡ
                 </button>
-                <button type="button" data-lang="en"
+
+                <button type="button"
+                        data-lang="en"
                         class="language-button"
-                        aria-pressed="false" lang="en">
+                        aria-pressed="false"
+                        lang="en">
                     EN
                 </button>
+
             </div>
 
         </div>
@@ -58,6 +90,7 @@
         <section class="hero">
 
             <div class="hero-content">
+
                 <h1 data-i18n="heroTitle">
                     ಆಟವಾಡೋಣ, ಆರೋಗ್ಯವಾಗಿರೋಣ!
                 </h1>
@@ -65,65 +98,24 @@
                 <p data-i18n="heroDescription">
                     ಆಟಗಳ ಮೂಲಕ ಆಹಾರದ ಬಗ್ಗೆ ತಿಳಿಯೋಣ.
                 </p>
+
             </div>
 
-            <div class="hero-art" aria-hidden="true">
-                <svg viewBox="0 0 200 200">
+            <div class="hero-art">
 
-                    <ellipse cx="100" cy="181"
-                             rx="66" ry="10"
-                             fill="#CADCB2"/>
+                <img src="./assets/images/home/hero.webp"
+                     alt=""
+                     fetchpriority="high"
+                     decoding="async">
 
-                    <path d="M100 55
-                             C30 12 5 85 45 150
-                             C70 190 90 165 100 165
-                             C112 165 132 190 157 150
-                             C198 85 170 12 100 55Z"
-                          fill="#E97865"/>
-
-                    <path d="M100 54Q85 22 108 14"
-                          stroke="#73513B"
-                          stroke-width="9"
-                          stroke-linecap="round"
-                          fill="none"/>
-
-                    <path d="M105 39Q118 0 161 15
-                             Q151 50 105 39"
-                          fill="#438B45"/>
-
-                    <ellipse cx="57" cy="70"
-                             rx="9" ry="17"
-                             fill="#FFAD9C"
-                             transform="rotate(25 57 70)"/>
-
-                    <circle cx="75" cy="104" r="6"
-                            fill="#49362E"/>
-
-                    <circle cx="125" cy="104" r="6"
-                            fill="#49362E"/>
-
-                    <path d="M82 122Q100 143 118 122"
-                          fill="none"
-                          stroke="#49362E"
-                          stroke-width="4"
-                          stroke-linecap="round"/>
-
-                    <ellipse cx="58" cy="123"
-                             rx="12" ry="7"
-                             fill="#FFA89D"/>
-
-                    <ellipse cx="142" cy="123"
-                             rx="12" ry="7"
-                             fill="#FFA89D"/>
-
-                </svg>
             </div>
 
         </section>
 
         <section class="activities">
 
-            <h2 class="section-title" data-i18n="activityTitle">
+            <h2 class="section-title"
+                data-i18n="activityTitle">
                 ಏನು ಮಾಡೋಣ?
             </h2>
 
@@ -134,55 +126,24 @@
                    data-module="food">
 
                     <div class="card-art">
-                        <svg viewBox="0 0 180 120" aria-hidden="true">
 
-                            <circle cx="44" cy="52" r="28"
-                                    fill="#EB8852"/>
+                        <img src="./assets/images/home/food-groups.webp"
+                             alt=""
+                             decoding="async">
 
-                            <path d="M43 25Q39 9 59 8"
-                                  stroke="#438B45"
-                                  stroke-width="7"
-                                  fill="none"
-                                  stroke-linecap="round"/>
-
-                            <path d="M79 32L111 45L75 108Z"
-                                  fill="#F49B42"/>
-
-                            <path d="M86 34L75 9M94 36L109 13"
-                                  stroke="#529A54"
-                                  stroke-width="8"
-                                  stroke-linecap="round"/>
-
-                            <path d="M83 58L94 63M79 76L86 80"
-                                  stroke="#D77E32"
-                                  stroke-width="3"/>
-
-                            <rect x="124" y="26"
-                                  width="39" height="80"
-                                  rx="6" fill="#FFFFFF"/>
-
-                            <path d="M124 26L133 12H154L163 26"
-                                  fill="#C5DCEB"/>
-
-                            <rect x="124" y="48"
-                                  width="39" height="35"
-                                  fill="#8FC2E1"/>
-
-                            <path d="M144 54
-                                     Q126 73 144 77
-                                     Q161 73 144 54"
-                                  fill="#FFFFFF"/>
-
-                        </svg>
                     </div>
 
-                    <h3 data-i18n="foodTitle">ಆಹಾರ ಗುಂಪುಗಳು</h3>
+                    <h3 data-i18n="foodTitle">
+                        ಆಹಾರ ಗುಂಪುಗಳು
+                    </h3>
 
                     <p data-i18n="foodDescription">
                         ಆಹಾರದ ಬಗ್ಗೆ ತಿಳಿಯೋಣ
                     </p>
 
-                    <span class="card-arrow" aria-hidden="true">→</span>
+                    <span class="card-arrow"
+                          aria-hidden="true">→</span>
+
                 </a>
 
                 <a href="./pages/food-game.html"
@@ -190,55 +151,11 @@
                    data-module="game">
 
                     <div class="card-art">
-                        <svg viewBox="0 0 180 120" aria-hidden="true">
 
-                            <circle cx="46" cy="27" r="20"
-                                    fill="#E97865"/>
+                        <img src="./assets/images/home/food-game.webp"
+                             alt=""
+                             decoding="async">
 
-                            <path d="M45 9L49 2"
-                                  stroke="#76513A"
-                                  stroke-width="4"/>
-
-                            <path d="M48 10Q57 0 68 8
-                                     Q60 20 48 10"
-                                  fill="#438B45"/>
-
-                            <rect x="116" y="4"
-                                  width="27" height="37"
-                                  rx="5" fill="#F2BD53"/>
-
-                            <rect x="121" y="11"
-                                  width="17" height="21"
-                                  rx="3" fill="#FFDE8C"/>
-
-                            <path d="M12 50H80L70 108H24Z"
-                                  fill="#529D59"/>
-
-                            <path d="M100 50H168L156 108H112Z"
-                                  fill="#E47A6D"/>
-
-                            <rect x="8" y="45"
-                                  width="76" height="12"
-                                  rx="5" fill="#367C45"/>
-
-                            <rect x="96" y="45"
-                                  width="76" height="12"
-                                  rx="5" fill="#C85B50"/>
-
-                            <path d="M30 79L42 90L62 68"
-                                  fill="none"
-                                  stroke="white"
-                                  stroke-width="6"
-                                  stroke-linecap="round"
-                                  stroke-linejoin="round"/>
-
-                            <path d="M123 70L145 92
-                                     M145 70L123 92"
-                                  stroke="white"
-                                  stroke-width="6"
-                                  stroke-linecap="round"/>
-
-                        </svg>
                     </div>
 
                     <h3 data-i18n="gameTitle">
@@ -249,7 +166,9 @@
                         ಸರಿಯಾದ ಬುಟ್ಟಿಯನ್ನು ಆರಿಸೋಣ
                     </p>
 
-                    <span class="card-arrow" aria-hidden="true">→</span>
+                    <span class="card-arrow"
+                          aria-hidden="true">→</span>
+
                 </a>
 
                 <a href="./pages/balanced-plate.html"
@@ -257,53 +176,11 @@
                    data-module="plate">
 
                     <div class="card-art">
-                        <svg viewBox="0 0 180 120" aria-hidden="true">
 
-                            <ellipse cx="90" cy="64"
-                                     rx="81" ry="49"
-                                     fill="#B1C9D6"/>
+                        <img src="./assets/images/home/balanced-plate.webp"
+                             alt=""
+                             decoding="async">
 
-                            <ellipse cx="90" cy="58"
-                                     rx="81" ry="49"
-                                     fill="#FFFFFF"/>
-
-                            <ellipse cx="90" cy="58"
-                                     rx="70" ry="40"
-                                     fill="#F2F6F7"/>
-
-                            <circle cx="52" cy="43" r="24"
-                                    fill="#E6C58D"/>
-
-                            <circle cx="52" cy="43" r="18"
-                                    fill="#F3DCA9"/>
-
-                            <circle cx="109" cy="37" r="22"
-                                    fill="#E0A74B"/>
-
-                            <circle cx="109" cy="37" r="16"
-                                    fill="#F3CC65"/>
-
-                            <circle cx="135" cy="77" r="22"
-                                    fill="#D0E3B4"/>
-
-                            <circle cx="126" cy="72" r="8"
-                                    fill="#579D59"/>
-
-                            <circle cx="143" cy="80" r="8"
-                                    fill="#76B260"/>
-
-                            <circle cx="140" cy="65" r="7"
-                                    fill="#52954C"/>
-
-                            <ellipse cx="66" cy="84"
-                                     rx="30" ry="14"
-                                     fill="#E9DFC6"/>
-
-                            <ellipse cx="66" cy="79"
-                                     rx="27" ry="13"
-                                     fill="#FFFBEC"/>
-
-                        </svg>
                     </div>
 
                     <h3 data-i18n="plateTitle">
@@ -314,7 +191,9 @@
                         ನಮ್ಮ ಊಟದ ತಟ್ಟೆಯನ್ನು ತುಂಬಿಸೋಣ
                     </p>
 
-                    <span class="card-arrow" aria-hidden="true">→</span>
+                    <span class="card-arrow"
+                          aria-hidden="true">→</span>
+
                 </a>
 
                 <a href="./pages/quiz.html"
@@ -322,40 +201,11 @@
                    data-module="quiz">
 
                     <div class="card-art">
-                        <svg viewBox="0 0 180 120" aria-hidden="true">
 
-                            <rect x="52" y="18"
-                                  width="79" height="96"
-                                  rx="15" fill="#BCA8DC"
-                                  transform="rotate(8 90 65)"/>
+                        <img src="./assets/images/home/quiz.webp"
+                             alt=""
+                             decoding="async">
 
-                            <rect x="48" y="9"
-                                  width="79" height="96"
-                                  rx="15" fill="#FFFFFF"
-                                  transform="rotate(-5 90 60)"/>
-
-                            <path d="M71 38
-                                     C71 15 110 16 110 39
-                                     C110 55 90 55 90 69"
-                                  stroke="#9773C4"
-                                  stroke-width="10"
-                                  stroke-linecap="round"
-                                  fill="none"/>
-
-                            <circle cx="90" cy="84" r="6"
-                                    fill="#9773C4"/>
-
-                            <path d="M23 14L28 27L42 28
-                                     L31 38L34 52L23 44
-                                     L11 52L14 38L3 28L18 27Z"
-                                  fill="#F4BD4D"/>
-
-                            <path d="M150 61L155 74L169 75
-                                     L158 85L161 99L150 91
-                                     L138 99L141 85L130 75L145 74Z"
-                                  fill="#F4BD4D"/>
-
-                        </svg>
                     </div>
 
                     <h3 data-i18n="quizTitle">
@@ -366,7 +216,9 @@
                         ಪ್ರಶ್ನೆಗಳಿಗೆ ಉತ್ತರಿಸೋಣ
                     </p>
 
-                    <span class="card-arrow" aria-hidden="true">→</span>
+                    <span class="card-arrow"
+                          aria-hidden="true">→</span>
+
                 </a>
 
             </div>
@@ -380,28 +232,15 @@
                data-module="parents">
 
                 <div class="parents-icon">
-                    <svg viewBox="0 0 64 64" aria-hidden="true">
 
-                        <circle cx="22" cy="19" r="10"
-                                fill="#E3AE81"/>
+                    <img src="./assets/images/home/parents.webp"
+                         alt=""
+                         decoding="async">
 
-                        <path d="M8 55V43
-                                 Q8 31 22 31
-                                 Q36 31 36 43V55Z"
-                              fill="#57935B"/>
-
-                        <circle cx="44" cy="30" r="8"
-                                fill="#E3AE81"/>
-
-                        <path d="M33 55V47
-                                 Q33 39 44 39
-                                 Q55 39 55 47V55Z"
-                              fill="#EDB94D"/>
-
-                    </svg>
                 </div>
 
                 <div class="parents-content">
+
                     <h2 data-i18n="parentsTitle">
                         ಪೋಷಕರು ಮತ್ತು ಅಂಗನವಾಡಿ ಕಾರ್ಯಕರ್ತೆಯರು
                     </h2>
@@ -409,6 +248,7 @@
                     <p data-i18n="parentsDescription">
                         ಮಕ್ಕಳ ಆಹಾರ ಮತ್ತು ಆರೋಗ್ಯದ ಮಾರ್ಗದರ್ಶನ
                     </p>
+
                 </div>
 
                 <span class="parents-arrow"
@@ -421,14 +261,17 @@
         <p id="module-status"
            class="module-status"
            role="status"
-           hidden></p>
+           hidden>
+        </p>
 
     </main>
 
     <footer class="footer">
+
         <span data-i18n="footer">
             ಪುಟ್ಟ ಪೋಷಣಾ • ಮಕ್ಕಳ ಆರೋಗ್ಯಕ್ಕಾಗಿ
         </span>
+
     </footer>
 
 </body>
