@@ -220,7 +220,8 @@ const availableModules = new Set([
     "food",
     "game",
     "plate",
-    "quiz"
+    "quiz",
+    "parents"
 ]);
 
 function getSavedLanguage() {
